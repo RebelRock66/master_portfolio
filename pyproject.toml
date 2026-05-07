@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "youtube-brain"
+version = "0.1.0"
+description = "A YouTube second-brain — ingest, index, and query video transcripts"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "typer[all]>=0.12",
+    "yt-dlp>=2024.1",
+    "youtube-transcript-api>=0.6",
+    "rich>=13",
+]
+
+[project.scripts]
+yt-brain = "youtube_brain.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["youtube_brain*"]
